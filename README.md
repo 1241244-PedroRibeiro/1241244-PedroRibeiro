@@ -1,7 +1,7 @@
 <h1 align="center">Hi, I'm Pedro Ribeiro 👋</h1>
 
 <p align="center">
-  <b>Final-year CS student at ISEP · building backend systems for industrial IoT</b><br/>
+  <b>Final-year CS student at ISEP · Backend Engineer · Industrial IoT enthusiast</b><br/>
   Clean Architecture · Domain-Driven Design · PostgreSQL · NestJS · C#/.NET<br/>
   📍 Porto, Portugal
 </p>
@@ -17,57 +17,133 @@
 ### 👨‍💻 About me
 
 - 🎓 Final-year **B.Sc. in Computer Science / Informatics Engineering** at **ISEP** (Porto).
-- 🔧 I build **backend systems for industrial problems** — Clean/Onion Architecture, DDD, and tests that actually run, not just slides.
-- 🏭 Currently shipping two industrial-side personal projects: **FlowGuard** (real-time IoT anomaly engine, NestJS) and **OEE-Sentinel** (OEE analytics engine, C#/.NET 10).
-- 🌐 **Cisco-certified network technician** — comfortable down to IPv4/IPv6, subnetting, and the protocol side of IoT.
+- 🔧 I build backend systems for industrial problems using **Clean Architecture, DDD, PostgreSQL and automated testing**.
+- 🏭 Building an integrated industrial ecosystem with **FlowGuard**, **OEE-Sentinel** and **FlowGuard-OEE-Bridge**.
+- ⚡ Interested in real-time telemetry, industrial analytics, event-driven integration and resilient backend services.
+- 🌐 **Cisco-certified network technician** — comfortable with IPv4/IPv6, subnetting and industrial networking.
 - 🎶 Co-founder and clarinetist at **PIMBAND** when I'm not writing code.
-- 🤖 I use AI as an accelerator, never as a substitute — every output is validated against domain rules before it ships.
+- 🤖 I use AI to accelerate engineering work, with documented requirements, domain validation, tests and human review.
 
 ---
 
 ### 🚀 Featured Projects
 
+#### 🏭 Industrial Intelligence Ecosystem
+
+Three complementary applications covering real-time monitoring, production analytics and reliable system integration.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/FlowGuard-Real--Time_Telemetry-E0234E?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/OEE--Sentinel-Production_Analytics-512BD4?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/OEE_Bridge-System_Integration-0A66C2?style=for-the-badge" />
+</p>
+
 <table>
 <tr>
 <td width="50%" valign="top">
 
-#### [FlowGuard](https://github.com/1241244-PedroRibeiro/flow-guard-engine) — *Industrial IoT telemetry & anomaly detection*
-Real-time backend ingesting conveyor telemetry, computing moving statistics over in-memory circular ring buffers, and detecting predictive mechanical anomalies in **sub-milliseconds**. Clean Architecture with NestJS IoC, explicit mappers, Joi boundary validation, and PostgreSQL pessimistic row-level locking.
+#### [FlowGuard](https://github.com/1241244-PedroRibeiro/flow-guard-engine)
 
-`NestJS` `TypeScript` `PostgreSQL` `Jest` `Bruno`  
-✅ **144 Jest tests + 78 Bruno E2E assertions** at 100% pass rate · 8 ADRs
+*Industrial IoT telemetry & anomaly detection*
+
+A real-time backend for industrial conveyor monitoring. Processes sensor readings, maintains statistical sliding windows and detects mechanical anomalies.
+
+**Key features**
+
+- Moving median and IQR-based spike filtering
+- Efficient window statistics and restart recovery
+- Transactional anomaly alerts and webhook outbox
+- HMAC-SHA256 signed event delivery
+- Optimistic concurrency and PostgreSQL row locking
+- Prometheus metrics and REST API validation
+
+`NestJS` `TypeScript` `PostgreSQL` `Jest` `Bruno`
 
 </td>
 <td width="50%" valign="top">
 
-#### [OEE-Sentinel](https://github.com/1241244-PedroRibeiro/oee-sentinel) — *Industrial OEE & production-log analytics*
-Post-hoc OEE analytics engine for legacy manufacturing. Streams **200k-row CSV shift logs** with bounded memory via `IAsyncEnumerable` + CsvHelper, batches inserts with `EFCore.BulkExtensions`, and computes Availability / Performance / Quality in a pure, unit-tested domain service. Immutable `ProductionShift` facts; partial unique index enforces "one current shift per (machine, window)".
+#### [OEE-Sentinel](https://github.com/1241244-PedroRibeiro/oee-sentinel)
 
-`C#/.NET 10` `Blazor Server` `PostgreSQL` `EF Core` `xUnit`  
-✅ **25+ xUnit tests** · 7 ADRs · C4 diagrams · 23h roadmap
+*Industrial OEE & production analytics*
+
+An industrial analytics engine that transforms production logs into actionable Overall Equipment Effectiveness metrics.
+
+**Key features**
+
+- Streaming CSV ingestion and automated folder processing
+- Availability, Performance and Quality calculation
+- Immutable historical shift configuration
+- Downtime analysis and weekly Pareto dashboards
+- PDF reporting and authenticated REST endpoints
+- JWT, role-based access and Prometheus metrics
+
+`C#/.NET 10` `Blazor Server` `PostgreSQL` `EF Core` `xUnit`
 
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td colspan="2" valign="top">
 
-#### [LaPrizza](https://github.com/1241244-PedroRibeiro) — *Enterprise restaurant back-end*
-Clean/Onion back-end for restaurant order management (ISEP LAPR5 / ARQSI). NestJS IoC modules, repository patterns, bidirectional data mappers, JWT + RBAC, Joi validation, and a normalized PostgreSQL schema with `ON DELETE RESTRICT` guards and dynamic size-dependent pricing.
+#### [FlowGuard-OEE-Bridge](https://github.com/1241244-PedroRibeiro/flowguard-oee-bridge)
 
-`NestJS` `TypeScript` `PostgreSQL` `PlantUML`
+*Industrial event integration & correlation service*
 
-</td>
-<td width="50%" valign="top">
+A dedicated integration service connecting FlowGuard's real-time anomaly alerts with OEE-Sentinel's production shifts. It provides durable event ingestion, authenticated API communication and traceable temporal correlation.
 
-#### Other things I've built
-- **[Logistics On Rails](https://github.com/Departamento-de-Engenharia-Informatica/sem3-pi-25-26-g094-repo)** — Java + C/RISC-V + PL/SQL railway platform. 2D-Tree over 64k+ stations, Dijkstra / Bellman-Ford / Edmonds-Karp / HubScore, IoT safety modules.
-- **[Facial Reconstruction](https://github.com/1241244-PedroRibeiro/1stsemester_project)** — Eigenfaces in Java. Eigendecomposition, covariance optimization, MAE-tracked reconstruction.
-- **[PIMBAND Budget Engine](https://github.com/1241244-PedroRibeiro/orcamentador-pimband)** — Automated PDF contract generator. TypeScript, REST APIs, DGEG fuel-price integration.
-- **[GMEA](https://github.com/1241244-PedroRibeiro/gmea.github.io)** — Full-stack institutional portal for a music academy.
+**Key features**
+
+- HMAC-SHA256 webhook verification and event deduplication
+- PostgreSQL-backed inbox with atomic worker leases
+- Automatic line-to-machine mapping and shift correlation
+- Bounded retries, failure recovery and manual replay
+- Authenticated operational API and Prometheus metrics
+- OpenAPI contracts, Bruno workflows and container deployment
+
+`Node.js` `TypeScript` `Express` `PostgreSQL` `Docker` `Bruno`
+
+**Validation** · 16 unit/HTTP tests · 2 PostgreSQL integration tests · 8 Bruno requests passed locally. OEE integration tests use a local HTTP stub.
 
 </td>
 </tr>
 </table>
+
+#### How the ecosystem fits together
+
+```mermaid
+flowchart LR
+    S["Industrial sensors"] --> F["FlowGuard"]
+    L["Production logs"] --> O["OEE-Sentinel"]
+    F -->|"Signed anomaly events"| B["FlowGuard-OEE-Bridge"]
+    B -->|"Authenticated shift reads"| O
+    B --> C["Correlated alerts and shift snapshots"]
+    F --> R["Operational monitoring"]
+    O --> D["OEE dashboards and reports"]
+    C --> R
+    C --> D
+```
+
+FlowGuard detects operational anomalies. OEE-Sentinel measures production effectiveness. The Bridge links alerts to the corresponding production shifts, preserving evidence for investigation.
+
+A temporal correlation supports root-cause analysis while leaving production facts and causal conclusions to the responsible systems and engineers.
+
+---
+
+#### 🍕 [LaPrizza](https://github.com/1241244-PedroRibeiro)
+
+*Enterprise restaurant backend*
+
+Clean/Onion backend for restaurant order management developed in ISEP's LAPR5 / ARQSI context. Features NestJS modules, repository abstractions, bidirectional data mappers, JWT/RBAC, Joi validation and a normalized PostgreSQL schema.
+
+`NestJS` `TypeScript` `PostgreSQL` `PlantUML`
+
+---
+
+#### 🧩 Other things I've built
+
+- **[Logistics On Rails](https://github.com/Departamento-de-Engenharia-Informatica/sem3-pi-25-26-g094-repo)** — Java, C/RISC-V and PL/SQL railway platform. Spatial indexing, graph algorithms and IoT safety modules.
+- **[Facial Reconstruction](https://github.com/1241244-PedroRibeiro/1stsemester_project)** — Eigenfaces in Java, eigendecomposition, covariance optimization and reconstruction error analysis.
+- **[PIMBAND Budget Engine](https://github.com/1241244-PedroRibeiro/orcamentador-pimband)** — Automated PDF contract generation with TypeScript, REST APIs and DGEG fuel-price integration.
+- **[GMEA](https://github.com/1241244-PedroRibeiro/gmea.github.io)** — Institutional web portal for a music academy.
 
 ---
 
@@ -101,19 +177,32 @@ Clean/Onion back-end for restaurant order management (ISEP LAPR5 / ARQSI). NestJ
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
 ![EF Core](https://img.shields.io/badge/EF_Core-512BD4?style=flat-square&logo=dotnet&logoColor=white)
 
-**Testing, DevOps & tooling**  
+**Testing, DevOps & observability**  
 ![Jest](https://img.shields.io/badge/Jest-C21325?style=flat-square&logo=jest&logoColor=white)
 ![xUnit](https://img.shields.io/badge/xUnit-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![FluentAssertions](https://img.shields.io/badge/FluentAssertions-2196F3?style=flat-square)
+![Supertest](https://img.shields.io/badge/Supertest-388E3C?style=flat-square)
 ![Bruno](https://img.shields.io/badge/Bruno_API_Client-FF6B35?style=flat-square)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![PlantUML](https://img.shields.io/badge/PlantUML-2B579A?style=flat-square)
+![OpenAPI](https://img.shields.io/badge/OpenAPI-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white)
 
-**Architecture & methods**  
-`Clean / Onion Architecture` · `Domain-Driven Design` · `REST (OpenAPI 3.0)` · `JWT / RBAC` · `Ports & Adapters` · `CQRS read views` · `AI-augmented engineering (Human-in-the-loop)`
+**Architecture & engineering**  
+`Clean / Onion Architecture` · `Domain-Driven Design` · `Ports & Adapters` · `REST APIs` · `CQRS Read Models` · `Transactional Outbox` · `Durable Inbox` · `JWT / RBAC` · `HMAC-SHA256` · `Event Correlation` · `Human-in-the-loop AI`
+
+---
+
+### 🧭 Engineering principles
+
+- **Domain first** — model business invariants explicitly.
+- **Contract first** — define requirements, diagrams and API schemas before implementation.
+- **Test driven** — cover domain behavior, HTTP boundaries and persistence.
+- **Resilient integrations** — design for retries, duplicates and process failures.
+- **Operational visibility** — expose health checks, metrics and recovery procedures.
+- **Maintainable delivery** — use focused Conventional Commits and architecture decision records.
 
 ---
 
@@ -135,7 +224,8 @@ Clean/Onion back-end for restaurant order management (ISEP LAPR5 / ARQSI). NestJ
 - 📧 **Email** — [pedroribeiro4702@gmail.com](mailto:pedroribeiro4702@gmail.com)
 - 💼 **LinkedIn** — [linkedin.com/in/pedroribeiro47](https://linkedin.com/in/pedroribeiro47)
 - 🐙 **GitHub** — [github.com/1241244-PedroRibeiro](https://github.com/1241244-PedroRibeiro)
-- 📍 **Location** — Porto, Portugal · open to **junior backend / distributed systems / industrial IoT** roles
+- 📍 **Location** — Porto, Portugal
+- 💼 **Open to** — Junior Backend Engineering, Industrial IoT and Distributed Systems opportunities
 
 ---
 
